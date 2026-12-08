@@ -8,19 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261209c">
+<link rel="stylesheet" href="styles.css?v=20261209d">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="mark" href="index.html">Prospector</a>
-    <nav class="nav-links"><a href="index.html" aria-current="page">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+    <nav class="nav-links"><a href="index.html" aria-current="page">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
     <span class="sp"></span>
     <span class="by">A concept for HUD by Deva Anandhan</span>
     <a class="b b-dark" href="walkthrough.html">See it work <span aria-hidden="true">›</span></a>
   </div>
-  <nav class="subnav"><a href="index.html" aria-current="page">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+  <nav class="subnav"><a href="index.html" aria-current="page">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
 </header>
 
 <div class="frame">
@@ -32,7 +32,7 @@
     <p class="sub">When an AI lab posts a request, Prospector finds and scores suppliers and drafts the outreach the same morning. Vendor data gets checked in days instead of weeks, and the same team lists more quality supply.</p>
     <div class="cta">
       <a class="b b-dark" href="walkthrough.html">Walk through it <span aria-hidden="true">›</span></a>
-      <a class="b b-light" href="live-run.html">See a live run <span aria-hidden="true">›</span></a>
+      <a class="b b-light" href="live-run.html#tool">See the working tool <span aria-hidden="true">›</span></a>
       <span class="b pipcmd mono">request → shortlist → listing</span>
     </div>
     <div class="stats">
@@ -49,6 +49,7 @@
       <div>
         <h2>The concept</h2>
         <p class="lead">The brief: a lightweight system to filter quality supply. When an AI lab puts out a request (an RFP) or demand builds in a category, the team should be able to quickly source, qualify and prospect suppliers, then keep the relationship going. The hard part is that every AI lab and asset type has different criteria.</p>
+        <p class="lead">For HUD, the question that matters most is how much private data a supplier holds. Prospector ranks on that first: for code, it estimates engineer-years of private history from team size and years active, then checks fit, rights and timing.</p>
         <p class="lead">Prospector is an internal tool, not a new product. It sits behind DataVendor, which as of Dec 2026 lists 26 open opportunities and more than 4,000 vendors. It automates the wide top of the funnel, finding and scoring 100 or more candidates per request, so people spend their time at the narrow bottom, where trust and judgment close the deal. With 13 GTM roles open, it also gives every new hire the same playbook.</p>
         <p class="est">HUD's internal process isn't public. This one is built from DataVendor's docs and designed to plug into steps HUD already runs, like reviewing each request and choosing which vendors see it. Here, a vendor is a company already on DataVendor; a supplier is any candidate.</p>
         <div class="legend"><span><i class="lg-auto"></i>Automated</span><span><i class="lg-assist"></i>Assisted, person approves</span><span><i class="lg-human"></i>Human</span></div>
@@ -74,7 +75,7 @@
   <section class="plain">
     <h2>Explore the concept</h2>
     <div class="pages two">
-      <a class="pg" href="live-run.html" style="grid-column:1 / -1"><div class="top t-pink"></div><div class="body"><h3>Live run</h3><p>The method on a real $650K DataVendor request: 29 real companies, scored with sources.</p><span class="go">Open ›</span></div></a>
+      <a class="pg" href="live-run.html" style="grid-column:1 / -1"><div class="top t-pink"></div><div class="body"><h3>Live run</h3><p>A real $650K DataVendor request: 29 companies scored by hand with a private code estimate for each, then the same method as a working tool.</p><span class="go">Open ›</span></div></a>
       <a class="pg" href="walkthrough.html"><div class="top t-green"></div><div class="body"><h3>Walkthrough</h3><p>Pick one of three sample requests and follow it through all six steps.</p><span class="go">Open ›</span></div></a>
       <a class="pg" href="scoring.html"><div class="top t-peach"></div><div class="body"><h3>Scoring</h3><p>Where each mark comes from, how weights change the ranking, and how a score becomes a decision.</p><span class="go">Open ›</span></div></a>
       <a class="pg" href="dashboard.html"><div class="top t-lav"></div><div class="body"><h3>Dashboard</h3><p>A board stakeholders can read: every request, its stage, owner and risks, plus demand signals.</p><span class="go">Open ›</span></div></a>
@@ -108,7 +109,7 @@
   <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
   <span>Process modeled on DataVendor's public docs; internal steps are my estimate. Suppliers, people and numbers are fictional.</span>
 </footer>
-<script src="site.js?v=20261209c"></script>
+<script src="site.js?v=20261209d"></script>
 <script>
 // Illustrative supply funnel for one month (not real HUD data).
 const STAGES=[

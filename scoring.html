@@ -8,19 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261209c">
+<link rel="stylesheet" href="styles.css?v=20261209d">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="mark" href="index.html">Prospector</a>
-    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html" aria-current="page">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html" aria-current="page">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
     <span class="sp"></span>
     <span class="by">A concept for HUD by Deva Anandhan</span>
     <a class="b b-dark" href="walkthrough.html#step3">Try the sliders <span aria-hidden="true">›</span></a>
   </div>
-  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html" aria-current="page">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html">Live run</a><a href="scoring.html" aria-current="page">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
 </header>
 
 <div class="frame">
@@ -30,6 +30,20 @@
     <div class="kicker"><i>Scoring</i> Marks, weights and rules</div>
     <h1>How a supplier gets a score</h1>
     <p class="sub">A mark for each criterion, a weight for how much the AI lab cares, and a few rules that turn the score into a decision. The last section shows who does what.</p>
+  </section>
+  <section class="feat t-sky" id="volume">
+    <span class="step-n">FIRST · PRIVATE DATA VOLUME</span>
+    <h2>Private data volume comes first</h2>
+    <p>HUD's suppliers are worth what their private data is worth. For a code request, that means engineer-years of private, human-written history: more engineers for more years means more repos, commits, reviewed pull requests and tickets. In the live run it gets the heaviest weight, 30%. The simpler example below splits it into history depth and org size.</p>
+    <div class="win">
+      <div class="vol-explain">
+        <div><span class="n mono">01</span><b>Team over time</b><p>Peak headcount from public profiles and news. Engineers are about 25–40% of staff; the team averages about 60% of its peak.</p></div>
+        <div><span class="n mono">02</span><b>Engineer-years</b><p>Peak headcount × 0.15 to 0.24 × years active. About 30 meets the request's minimum of 10 engineers for 3 years.</p></div>
+        <div><span class="n mono">03</span><b>Mark</b><p>300+ engineer-years scores 100, 150+ scores 85, 75+ scores 70, and so on down. Unknown size is capped at 30 until confirmed.</p></div>
+        <div><span class="n mono">04</span><b>Confirm</b><p>Never-public repos, lines of code and tests that run are confirmed with a sample. Other asset types use their own volume measure, such as plant-years for factory data.</p></div>
+      </div>
+      <div class="win-foot">See it on real companies: <a href="live-run.html#volume">the private code estimate in the live run ›</a></div>
+    </div>
   </section>
 
   <section class="feat t-sand" id="marks">
@@ -175,6 +189,6 @@
   <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
   <span>Process modeled on DataVendor's public docs; internal steps are my estimate. Suppliers, people and numbers are fictional.</span>
 </footer>
-<script src="site.js?v=20261209c"></script>
+<script src="site.js?v=20261209d"></script>
 </body>
 </html>

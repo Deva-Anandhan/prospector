@@ -4,6 +4,23 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TAG = { full: 'Matches', partial: 'Partly matches', outside: 'Falls outside' };
   const W = {}; L.crit.forEach(([k, , w]) => W[k] = w);
+
+  // Private code estimate. Engineers are about 25–40% of headcount, and the average team over a company's
+  // life is about 60% of its peak, so engineer-years ≈ peak × 0.15 to 0.24 × years active.
+  // If the source counts engineers directly, engineer-years ≈ engineers × 0.6 × years.
+  const YEAR = 2026;
+  const est = s => {
+    const v = s.vol; if (!v || !v.peak || !v.from) return null;
+    const yrs = Math.max(1, (v.to === 'now' ? YEAR : v.to) - v.from);
+    const [a, b] = v.eng ? [0.5, 0.7] : [0.15, 0.24];
+    const r5 = x => x < 50 ? Math.round(x) : Math.round(x / 5) * 5;
+    const ey = [r5(v.peak * a * yrs), r5(v.peak * b * yrs)];
+    return { yrs, ey, prs: [ey[0] * 100, ey[1] * 250] };
+  };
+  const volMark = e => { if (!e) return .3; const m = (e.ey[0] + e.ey[1]) / 2;
+    return m >= 300 ? 1 : m >= 150 ? .85 : m >= 75 ? .7 : m >= 40 ? .55 : m >= 25 ? .4 : .2; };
+  L.sup.forEach(s => { s.est = est(s); s.s.vol = volMark(s.est); });
+  const big = n => n >= 1000 ? Math.round(n / 1000).toLocaleString('en-US') + 'K' : String(n);
   let seg = 'all', open = null, base = {};
 
   const score = s => { let t = 0, w = 0; L.crit.forEach(([k]) => { t += (s.s[k] || 0) * W[k]; w += W[k]; }); return w ? Math.round(t / w * 100) : 0; };
@@ -45,6 +62,7 @@
 
   const detail = s => `<tr class="ex"><td colspan="4">
       <div class="mini">${L.crit.map(([k, l]) => `<div><span>${l}</span><span class="mono">${Math.round((s.s[k] || 0) * 100)}</span></div>`).join('')}</div>
+      ${volCard(s)}
       <dl class="lr-dl">
         <div><dt>What it is</dt><dd>${esc(s.ind)}. ${esc(s.facts)}</dd></div>
         <div><dt>Stack</dt><dd>${esc(s.stackNote)}</dd></div>
@@ -55,6 +73,19 @@
       </dl>
       ${!L.must(s.s) ? '<div class="lr-note red">Fails the must-have screen, so it stays outside regardless of score.</div>' : s.flags.length && s.v >= 75 ? '<div class="lr-note amber">High score, but the risk flag holds it at partial until someone checks.</div>' : ''}
     </td></tr>`;
+
+  function volCard(s) {
+    const e = s.est, v = s.vol || {};
+    const row = (k, val, note) => `<div class="vc-r"><span>${k}</span><b class="mono">${val}</b><em>${note || ''}</em></div>`;
+    return `<div class="vc"><div class="vc-h">Private code estimate <span class="badge src">Estimate · confirm with a sample</span></div>
+      ${e ? row('Engineer-years', `${e.ey[0]}–${e.ey[1]}`, `${esc(v.basis || '')}`) +
+        row('Pull requests', `${big(e.prs[0])}–${big(e.prs[1])}`, 'Engineer-years × 100 to 250 a year. A rough range, not a count') +
+        row('History', `${v.from}–${v.to === 'now' ? 'now' : v.to}`, `About ${e.yrs} years of commits`) +
+        row('Team', esc(v.peakLabel), v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.src || 'Source')} ↗</a>` : v.src ? `Per ${esc(v.src)}` : 'Per the shutdown coverage below')
+      : row('Engineer-years', 'Unknown', 'No public headcount found, so the volume mark is capped at 30 until the company confirms.')}
+      ${v.pub ? row('Public code', esc(v.pubLabel || 'Checked'), esc(v.pub)) : ''}
+    </div>`;
+  }
 
   const drawRank = () => {
     const r = ranked(), rows = r.filter(s => seg === 'all' || s.seg === seg);
@@ -78,4 +109,6 @@
   }).join('');
 
   setBase(); drawStats(); drawRank();
+  // The shortlist draws after load and shifts the page, so land on a linked section again.
+  if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 })();

@@ -8,19 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261209c">
+<link rel="stylesheet" href="styles.css?v=20261209d">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="mark" href="index.html">Prospector</a>
-    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html" aria-current="page">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html" aria-current="page">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
     <span class="sp"></span>
     <span class="by">A concept for HUD by Deva Anandhan</span>
     <a class="b b-dark" href="#shortlist">See the shortlist <span aria-hidden="true">›</span></a>
   </div>
-  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html" aria-current="page">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html" aria-current="page">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
 </header>
 
 <div class="frame">
@@ -29,7 +29,8 @@
   <section class="hero page">
     <div class="kicker"><i>Live run</i> Real request, real companies · Dec 9, 2026</div>
     <h1>One $650K request. 29 real companies.</h1>
-    <p class="sub">I ran Prospector's method by hand on a live DataVendor request: an AI lab paying up to $650K to license a private codebase. Every company below is real and researched from public sources. Nobody was contacted.</p>
+    <p class="sub">I ran Prospector's method on a live DataVendor request: an AI lab paying up to $650K to license a private codebase. First by hand, then with a working version of the tool. Every company is real and researched from public sources. Nobody was contacted.</p>
+    <div class="cta" style="justify-content:center;margin-top:24px"><a class="b b-light" href="#volume">How private code is estimated <span aria-hidden="true">›</span></a><a class="b b-dark" href="#tool">See the working tool <span aria-hidden="true">›</span></a></div>
     <div class="stats" id="liveStats"></div>
   </section>
 
@@ -53,7 +54,7 @@
   <section class="feat t-peach" id="shortlist">
     <span class="step-n">STEP 3 · SCORE</span>
     <h2>The scored shortlist</h2>
-    <p>Same scoring as the walkthrough, plus one weight the research showed matters: why now. Drag a weight to re-rank, filter by pool, and click a row for the evidence and sources. Push "Why now" up and the wound-down startups rise to the top.</p>
+    <p>The heaviest weight is private data volume: how much private, human-written code and history a company likely has. Drag a weight to re-rank, filter by pool, and click a row for the private code estimate, the evidence and the sources. Push "Why now" up and the wound-down startups rise to the top.</p>
     <div class="win">
       <div class="win-h"><span class="ttl">Shortlist · Software company</span>
         <div class="seg" id="lrSeg" role="group" aria-label="Filter by pool"></div></div>
@@ -65,6 +66,21 @@
     </div>
   </section>
 
+  <section class="feat t-sand" id="volume">
+    <span class="step-n">HOW PRIVATE CODE IS ESTIMATED</span>
+    <h2>More engineers for more years means more private data</h2>
+    <p>An AI lab pays for volume and depth: private repos, years of commits, pull requests with review, and tickets. None of it is visible from outside, so Prospector estimates it from public signals and labels every number as an estimate.</p>
+    <div class="win">
+      <div class="vol-explain">
+        <div><span class="n mono">01</span><b>Team over time</b><p>Peak headcount from public profiles and news. Engineers are about 25–40% of a software company's staff, and the team averages about 60% of its peak over its life.</p></div>
+        <div><span class="n mono">02</span><b>Years active</b><p>From founding to shutdown, or to today. Engineer-years ≈ peak headcount × 0.15 to 0.24 × years.</p></div>
+        <div><span class="n mono">03</span><b>Pull requests</b><p>Engineer-years × 100 to 250 pull requests a year. A rough range for sizing the deal, not a count.</p></div>
+        <div><span class="n mono">04</span><b>Public vs. private</b><p>A GitHub org with only forks, or none at all, next to a large team suggests the core code stayed private.</p></div>
+      </div>
+      <div class="win-foot">The request's minimum is 10 engineers for 3 years, about 30 engineer-years. Lines of code, whether repos were ever public, and whether the tests run can only be confirmed with a sample.</div>
+    </div>
+  </section>
+
   <section class="feat t-pink" id="lr4">
     <span class="step-n">STEP 4 · REACH OUT</span>
     <h2>Five to call first</h2>
@@ -72,9 +88,33 @@
     <div class="lr-calls" id="lrCalls"></div>
   </section>
 
+  <section class="feat t-sky" id="tool">
+    <span class="step-n">STEP 5 · NOW IT RUNS ITSELF</span>
+    <h2>The same method, as a working tool</h2>
+    <p>I built Prospector as a working app that runs on my laptop. Paste a request and it reads it into a spec, searches the live web, scores every company with sources, and drafts outreach for a person to approve. It never sends anything.</p>
+    <div class="stats tool-stats">
+      <div class="stat"><b>28</b><span>New companies found and scored</span></div>
+      <div class="stat"><b>~10 min</b><span>From request to scored shortlist</span></div>
+      <div class="stat"><b>$3.23</b><span>AI and search cost for the run</span></div>
+      <div class="stat"><b>5 of 6</b><span>Hand spot-checks confirmed; 1 partly</span></div>
+    </div>
+    <p class="stats-note">Measured on one automated run of this request, Dec 9, 2026. It skipped the 29 companies above, already on file, so nobody is pitched twice.</p>
+    <div class="shots">
+      <figure class="shot wide"><img src="img/app-shortlist.jpg" alt="The app's shortlist for the Software company request: 11 full matches, each with a score, match label and a dated reason to act now" loading="lazy" width="1400" height="1166"><figcaption>The automated shortlist. Each row has a score, a match label and a dated reason to act now. This run was scored before private data volume became a weight; the tool now leads with it.</figcaption></figure>
+      <figure class="shot"><img src="img/app-card.jpg" alt="One company opened in the app: a private code estimate with engineer-years, pull requests, history and public GitHub code, plus key facts labeled as confirmed or partly confirmed by their sources" loading="lazy" width="1100" height="2108"><figcaption>One company opened: the private code estimate, then each key fact checked against its own source (✅ confirmed, 🟡 partly).</figcaption></figure>
+      <div class="shot-notes">
+        <div><b>Fact-checked, not just cited</b><p>A second pass opens each source and checks that it says what the claim says. Facts that fail lower the score and are flagged for a person.</p></div>
+        <div><b>Free signals first</b><p>Live job boards (Greenhouse, Lever, Ashby) name the languages and practices, such as code review, Jira and tests. GitHub shows how much code is public.</p></div>
+        <div><b>Built for the top 10</b><p>It searches wide on a fast, cheap model, then spends the stronger model only on the 12 most promising companies, checked in parallel. In testing, that version took under 4 minutes.</p></div>
+        <div><b>A person stays in charge</b><p>Drafts are written for HUD's team to edit, approve and send. The tool never sends outreach.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="plain">
     <h2>What the run taught me</h2>
     <div class="human">
+      <div><b>Volume is the first question</b><p>An AI lab pays for engineer-years of private history, not for a logo. A 15-year, 85-person .NET shop can hold more licensable code than a famous startup that lasted three years.</p></div>
       <div><b>Fit and motive point in different directions</b><p>The best code (long-lived .NET and Ruby shops in banking and health) sits in healthy companies with little reason to sell. The most motivated sellers are wound-down startups, where the stack is often unknown. Scoring needs both.</p></div>
       <div><b>Job posts are the best stack signal</b><p>Greenhouse, YC and Built In postings named the languages almost every time. Company sites and press releases almost never did.</p></div>
       <div><b>A GitHub org with only forks is good news</b><p>It confirms the core code stayed private, which is the first must-have.</p></div>
@@ -97,10 +137,10 @@
 
 <footer>
   <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
-  <span>Companies and facts come from the public sources linked on each row, as of Dec 9, 2026. Scores are my estimates. Nobody was contacted.</span>
+  <span>Companies and facts come from the public sources linked on each row, as of Dec 9, 2026. Scores and private code estimates are my estimates. Nobody was contacted.</span>
 </footer>
-<script src="site.js?v=20261209c"></script>
-<script src="live-data.js?v=20261209c"></script>
-<script src="live.js?v=20261209c"></script>
+<script src="site.js?v=20261209d"></script>
+<script src="live-data.js?v=20261209d"></script>
+<script src="live.js?v=20261209d"></script>
 </body>
 </html>
