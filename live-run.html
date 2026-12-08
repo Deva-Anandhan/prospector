@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live run · Prospector</title>
+<meta name="description" content="Prospector's method run by hand on a live DataVendor request: 29 real companies researched from public sources and scored for a $650K software-code request.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261209c">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html">Prospector</a>
+    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html" aria-current="page">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+    <span class="sp"></span>
+    <span class="by">A concept for HUD by Deva Anandhan</span>
+    <a class="b b-dark" href="#shortlist">See the shortlist <span aria-hidden="true">›</span></a>
+  </div>
+  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="live-run.html" aria-current="page">Live run</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="https://devaa-commits.github.io/devaflix/case-studies/prospector.html">Case study</a></nav>
+</header>
+
+<div class="frame">
+  <span class="plus tl"></span><span class="plus tr"></span>
+
+  <section class="hero page">
+    <div class="kicker"><i>Live run</i> Real request, real companies · Dec 9, 2026</div>
+    <h1>One $650K request. 29 real companies.</h1>
+    <p class="sub">I ran Prospector's method by hand on a live DataVendor request: an AI lab paying up to $650K to license a private codebase. Every company below is real and researched from public sources. Nobody was contacted.</p>
+    <div class="stats" id="liveStats"></div>
+  </section>
+
+  <section class="feat t-green" id="lr1">
+    <span class="step-n">STEP 1 · THE REQUEST</span>
+    <h2>Start from what the AI lab asked for</h2>
+    <p>This is DataVendor's public "Software company" opportunity, word for word where it matters. The must-haves become the screen; the nice-to-haves become the weights.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl">Software company · <span class="mono" style="font-weight:400">Up to $650,000</span></span><a class="badge src" style="margin-left:auto;text-decoration:none" href="https://datavendor.ai/data-opportunities/software-company" target="_blank" rel="noopener">Source ↗</a></div>
+      <div class="lr-req" id="lrReq"></div>
+    </div>
+  </section>
+
+  <section class="feat t-lav" id="lr2">
+    <span class="step-n">STEP 2 · WHERE TO LOOK</span>
+    <h2>Three pools, three reasons to say yes</h2>
+    <p>DataVendor's own referral guidance points at founders of acquired or wound-down startups. I searched those pools and added operating companies with the strongest engineering fit.</p>
+    <div class="win"><div class="lr-pools" id="lrPools"></div></div>
+  </section>
+
+  <section class="feat t-peach" id="shortlist">
+    <span class="step-n">STEP 3 · SCORE</span>
+    <h2>The scored shortlist</h2>
+    <p>Same scoring as the walkthrough, plus one weight the research showed matters: why now. Drag a weight to re-rank, filter by pool, and click a row for the evidence and sources. Push "Why now" up and the wound-down startups rise to the top.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl">Shortlist · Software company</span>
+        <div class="seg" id="lrSeg" role="group" aria-label="Filter by pool"></div></div>
+      <div class="score-grid">
+        <div id="lrWeights"></div>
+        <div><table><thead><tr><th>Company</th><th class="hide-xs">Pool</th><th style="text-align:right">Score</th><th>Match</th></tr></thead><tbody id="lrRank"></tbody></table></div>
+      </div>
+      <div class="win-foot">Marks are my outside-in estimates from the sources listed. The hard must-haves (never public, 50,000+ lines, tests that run) can only be confirmed by the company.</div>
+    </div>
+  </section>
+
+  <section class="feat t-pink" id="lr4">
+    <span class="step-n">STEP 4 · REACH OUT</span>
+    <h2>Five to call first</h2>
+    <p>Highest score isn't the same as most likely to say yes. These five balance fit with a reason to act. Drafts are written for HUD's team to edit, approve and send; none were sent.</p>
+    <div class="lr-calls" id="lrCalls"></div>
+  </section>
+
+  <section class="plain">
+    <h2>What the run taught me</h2>
+    <div class="human">
+      <div><b>Fit and motive point in different directions</b><p>The best code (long-lived .NET and Ruby shops in banking and health) sits in healthy companies with little reason to sell. The most motivated sellers are wound-down startups, where the stack is often unknown. Scoring needs both.</p></div>
+      <div><b>Job posts are the best stack signal</b><p>Greenhouse, YC and Built In postings named the languages almost every time. Company sites and press releases almost never did.</p></div>
+      <div><b>A GitHub org with only forks is good news</b><p>It confirms the core code stayed private, which is the first must-have.</p></div>
+      <div><b>Rights decide the deal</b><p>Bankruptcy administrators, lender claims, acquirers folding code into their own product, and patient data in test fixtures were the most common blockers. Check them before any outreach.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>What this run can't tell you</h2>
+    <p>From the outside I can't confirm that repos were never public, how many lines of code exist or whether the tests run. Those need a short seller questionnaire at first contact. Headcounts are estimates from public sources, and several stacks are unknown. Inclusion here doesn't mean any company is willing to license its code.</p>
+  </section>
+
+  <div class="next">
+    <span>Next: where each mark comes from, and how weights change the ranking.</span>
+    <a class="b b-dark" href="scoring.html">Scoring <span aria-hidden="true">›</span></a>
+  </div>
+
+  <span class="plus bl"></span><span class="plus br"></span>
+</div>
+
+<footer>
+  <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
+  <span>Companies and facts come from the public sources linked on each row, as of Dec 9, 2026. Scores are my estimates. Nobody was contacted.</span>
+</footer>
+<script src="site.js?v=20261209c"></script>
+<script src="live-data.js?v=20261209c"></script>
+<script src="live.js?v=20261209c"></script>
+</body>
+</html>
