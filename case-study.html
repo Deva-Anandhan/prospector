@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study · Prospector</title>
+<meta name="description" content="Case study by Deva Anandhan: how I turned one interview conversation about a supply bottleneck into a researched, working concept in two days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261209b">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html">Prospector</a>
+    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="case-study.html" aria-current="page">Case study</a></nav>
+    <span class="sp"></span>
+    <span class="by">A concept by Deva Anandhan</span>
+    <a class="b b-dark" href="walkthrough.html">See it work <span aria-hidden="true">›</span></a>
+  </div>
+  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a><a href="case-study.html" aria-current="page">Case study</a></nav>
+</header>
+
+<div class="frame">
+  <span class="plus tl"></span><span class="plus tr"></span>
+
+  <section class="hero page">
+    <div class="kicker"><i>Case study</i> GTM engineering · Dec 2026</div>
+    <h1>From one conversation to a working concept in two days</h1>
+    <p class="sub">In a first-round interview for a GTM Engineer role at HUD, an AI data marketplace (YC W25), I heard about a bottleneck in sourcing supply. This is how I researched it, designed a fix, built it and tested it.</p>
+    <div class="stats">
+      <div class="stat"><b>2 days</b><span>From the call to a live site</span></div>
+      <div class="stat"><b>6 steps</b><span>From AI lab request to a warm supplier list</span></div>
+      <div class="stat"><b>3</b><span>Working sample requests</span></div>
+      <div class="stat"><b>~28</b><span>Issues found and fixed in review</span></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>The problem</h2>
+    <p>HUD runs DataVendor, a marketplace where AI labs post requests for real company data (codebases, operating records, documents) and companies license it for training. In the interview, the team described the challenge as a lightweight system to filter quality supply.</p>
+    <div class="human">
+      <div><b>Two triggers</b><p>An AI lab puts out a request (an RFP), or demand builds in a category before anyone asks.</p></div>
+      <div><b>Speed matters</b><p>The team has to quickly source, qualify and prospect suppliers for each one.</p></div>
+      <div><b>Every request is different</b><p>Each AI lab, asset type and data type comes with its own criteria.</p></div>
+      <div><b>It doesn't end at the deal</b><p>The relationship with each supplier has to be kept up for the next request.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>Research first</h2>
+    <p>Before designing anything, I read what HUD publishes, so the concept would plug into the real process instead of inventing one.</p>
+    <div class="g4">
+      <div><span class="n">DEMAND</span><h3>26 open opportunities</h3><p>Real categories and budgets, such as $350K for call-center audio and $1.95M for manufacturing records.</p></div>
+      <div><span class="n">SUPPLY</span><h3>4,000+ vendors</h3><p>From HUD's public beta announcement, so existing vendors had to be checked before anyone new.</p></div>
+      <div><span class="n">PROCESS</span><h3>The real gates</h3><p>HUD reviews each request and chooses which vendors see it; vendors accept agreements once, at signup.</p></div>
+      <div><span class="n">TEAM</span><h3>13 open GTM roles</h3><p>A team growing fast needs one shared way of working from a new hire's first day.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>The approach</h2>
+    <p>Automate the wide top of the funnel, where the work is research and scoring. Keep people at the narrow bottom, where trust and judgment close the deal.</p>
+    <div class="g4 g5 cs-steps">
+      <div><span class="n">01 · AI</span><h3>Read the request</h3><p>Messy text becomes one standard spec. Gaps go back to the AI lab as questions.</p></div>
+      <div><span class="n">02 · CODE</span><h3>Find supply</h3><p>Existing vendors and their referrals first, then new companies from open data.</p></div>
+      <div><span class="n">03 · CODE</span><h3>Score suppliers</h3><p>Weighted criteria per AI lab, must-haves and risk flags. The shortlist becomes the invite list.</p></div>
+      <div><span class="n">04 · PERSON</span><h3>Draft outreach</h3><p>Drafts in seconds; a person approves and sends each one.</p></div>
+      <div><span class="n">05–06 · PERSON</span><h3>Check and stay in touch</h3><p>Sample checks on self-hosted models, then one record per supplier for the next request.</p></div>
+    </div>
+    <div class="human">
+      <div><b>Criteria are settings, not code</b><p>Each AI lab gets its own weights. Change a weight and the shortlist re-ranks, with no engineering work.</p></div>
+      <div><b>A high score never skips a person</b><p>A failed must-have or a risk flag (acquired company, client-owned data, unclear consent) holds a supplier back for review.</p></div>
+      <div><b>Plug into what exists</b><p>The CRM, Slack and DataVendor's own estimator, plus one spec template, one settings file and one scoring script.</p></div>
+      <div><b>Honest about unknowns</b><p>HUD's internal process isn't public, so the site labels its process, numbers and baselines as estimates.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>What I built</h2>
+    <p>A five-page site in HUD's visual style, with sample data. Every interactive part works.</p>
+    <div class="pages two">
+      <a class="pg" href="walkthrough.html"><div class="top t-green"></div><div class="body"><h3>Walkthrough</h3><p>Three sample requests (software code, manufacturing records, legal files) through all six steps. Drag weights, approve drafts, run data checks.</p><span class="go">Open ›</span></div></a>
+      <a class="pg" href="scoring.html"><div class="top t-peach"></div><div class="body"><h3>Scoring</h3><p>Where each mark comes from, a worked example, and who does what: code, AI with evidence, or a person.</p><span class="go">Open ›</span></div></a>
+      <a class="pg" href="dashboard.html"><div class="top t-lav"></div><div class="body"><h3>Dashboard</h3><p>A board of 15 requests with drag and drop, filters, charts and demand signals.</p><span class="go">Open ›</span></div></a>
+      <a class="pg" href="rollout.html"><div class="top t-sky"></div><div class="body"><h3>Rollout</h3><p>What stays human, a 5-day trial plan, an 8-week build and the metrics that prove it.</p><span class="go">Open ›</span></div></a>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>Stress-testing it</h2>
+    <p>Before sharing it, I ran five independent reviews: fit to the brief, facts against HUD's public pages, a benchmark against real RFP and data-marketplace practice, code and maths, and copy. They found about 28 issues. The most useful ones changed the design, not just the wording.</p>
+    <div class="cs-table">
+      <table>
+        <thead><tr><th>What the review found</th><th>What I changed</th></tr></thead>
+        <tbody>
+          <tr><td>I'd assumed an NDA for every deal. DataVendor's vendors accept their agreements once, at signup.</td><td>Data checks now start once a supplier signs up and shares a sample.</td></tr>
+          <tr><td>The concept never used the step HUD already runs: choosing which vendors see each request.</td><td>The scored shortlist becomes that invite list.</td></tr>
+          <tr><td>The headline promised speed the process couldn't deliver end to end.</td><td>The targets now say exactly what is fast: minutes to a shortlist, days to check data.</td></tr>
+          <tr><td>Two sample requests mixed up real opportunities and asset types.</td><td>Every sample now matches a public opportunity's budget and spec.</td></tr>
+          <tr><td>The plan missed referrals, sample-first checks and rights tracking.</td><td>Added referrals, sample and provenance checks, and a supplier record with licensing terms.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>What's buildable, and when</h2>
+    <p>A concept is only useful if it can ship. I split it into what a 5-day trial can prove and what takes the 8-week plan.</p>
+    <div class="g4 g3">
+      <div><span class="n">5 DAYS</span><h3>Prove the core</h3><p>Spec template on every open request, scoring for one asset type, and a backtest against decisions the team already made.</p></div>
+      <div><span class="n">WEEKS 2–6</span><h3>Build it in</h3><p>Matching against existing vendors, open-data sourcing and referrals, drafts with approval, demand signals.</p></div>
+      <div><span class="n">WEEKS 7–8</span><h3>The hard part</h3><p>Automatic checks on vendor samples, on self-hosted models. Last, because it needs real samples and a secure setup.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>What I took away</h2>
+    <div class="human">
+      <div><b>Start from the demand</b><p>My first answer in the interview started from the supplier. The better answer starts from the AI lab's request and works backward.</p></div>
+      <div><b>Read the public docs first</b><p>The best design changes came from how DataVendor already works, not from what I assumed.</p></div>
+      <div><b>Promise what a trial can prove</b><p>Separating the 5-day proof from the 8-week build made the whole plan more credible.</p></div>
+      <div><b>Label every estimate</b><p>Saying clearly what is real and what is sample data earns more trust than a polished guess.</p></div>
+    </div>
+  </section>
+
+  <section class="plain" id="about">
+    <div class="me">
+      <div>
+        <h2>The same pattern I run today</h2>
+        <p style="margin-top:16px">I'm a GTM engineer at Vendasta. I own the lead routing engine: every inbound lead is researched, scored and routed to the right owner in about three minutes. Prospector points that pattern at suppliers instead of buyers.</p>
+        <p>Built with HTML, CSS and JavaScript, using Claude Code as my AI pair for building and review.</p>
+        <div class="cta" style="justify-content:flex-start;margin-top:22px">
+          <a class="b b-dark" href="walkthrough.html">See it work <span aria-hidden="true">›</span></a>
+          <a class="b b-light" href="https://devaa-commits.github.io/devaflix/" target="_blank" rel="noopener">Portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="nums">
+        <div><b>2,100+</b><span>leads routed a month</span></div>
+        <div><b>~3 min</b><span>form to the right owner</span></div>
+        <div><b>10-person</b><span>team's manual work, automated</span></div>
+        <div><b>1M</b><span>customers migrated, nothing broken</span></div>
+      </div>
+    </div>
+  </section>
+
+  <span class="plus bl"></span><span class="plus br"></span>
+</div>
+
+<footer>
+  <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
+  <span>Process modeled on DataVendor's public docs; internal steps are my estimate. Suppliers, people and numbers are fictional.</span>
+</footer>
+<script src="site.js?v=20261209b"></script>
+</body>
+</html>
