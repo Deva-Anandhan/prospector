@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoring · Prospector</title>
+<meta name="description" content="How a supplier gets a score: marks from public signals, weights per AI lab, and match rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261208o">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html">Prospector</a>
+    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="scoring.html" aria-current="page">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
+    <span class="sp"></span>
+    <span class="by">A concept for HUD by Deva Anandhan</span>
+    <a class="b b-dark" href="walkthrough.html#step3">Try the sliders <span aria-hidden="true">›</span></a>
+  </div>
+  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="scoring.html" aria-current="page">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
+</header>
+
+<div class="frame">
+  <span class="plus tl"></span><span class="plus tr"></span>
+
+  <section class="hero page">
+    <div class="kicker"><i>Scoring</i> Marks, weights and rules</div>
+    <h1>How a supplier gets a score</h1>
+    <p class="sub">A mark for each criterion, a weight for how much the AI lab cares, and a few rules that turn the score into a decision. The last section shows who does what.</p>
+  </section>
+
+  <section class="feat t-sand" id="marks">
+    <span class="step-n">PART 1 · MARKS</span>
+    <h2>Where each mark comes from</h2>
+    <p>Supplier data is private, so nobody sees it before the first conversation. Each mark is an estimate from public signals; the real check happens once a supplier shares a sample. This example uses a codebase request. Each asset type has its own clues (for plant data: years operating, MES hiring, plant closures).</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#78716c" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Signals</span>
+        <span class="badge src" style="margin-left:auto">Estimate before contact · confirm with a sample</span></div>
+      <div class="sig-grid">
+        <div>
+          <div class="lbl">Criterion · public clues · how it becomes a number</div>
+          <div class="clue"><b>Stack match</b><span>GitHub languages, job posts, tech-stack tools</span><em>Share of the code written in a requested language</em></div>
+          <div class="clue"><b>History depth</b><span>Founding year, age of the GitHub organization, first launch</span><em>Years active against the minimum asked</em></div>
+          <div class="clue"><b>Domain fit</b><span>Company description, website, industry tags</span><em>AI judge scores 0–3 and must quote its evidence</em></div>
+          <div class="clue"><b>Rights clarity</b><span>Inactive, acquired or operating; product or agency</span><em>Own product high · acquired medium + flag · client work low + flag</em></div>
+          <div class="clue"><b>Org size</b><span>Employee count from enrichment tools</span><em>Bucketed: 1–10, 11–50, 51–200…</em></div>
+        </div>
+        <div>
+          <div class="lbl">Worked example · Settlr (fictional)</div>
+          <ol class="steps-list">
+            <li><span>Open startup dataset: inactive since 2025</span><span class="mono">found</span></li>
+            <li><span>GitHub organization is mostly Go</span><span class="mono">stack 90</span></li>
+            <li><span>Founded 2021, shut down in 2025: about 4 years</span><span class="mono">history 75</span></li>
+            <li><span>"Payments API for marketplaces": judge 3/3</span><span class="mono">domain 90</span></li>
+            <li><span>Own product, never acquired</span><span class="mono">rights 85</span></li>
+            <li><span>About 15 employees</span><span class="mono">size 60</span></li>
+          </ol>
+          <div class="after">Then: an SDR approves and sends outreach → the supplier signs up on DataVendor and shares a sample → checks confirm or correct the marks, and DataVendor's estimator gives the value range → closed deals suggest weight changes, and a person approves them.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat t-peach" id="weights">
+    <span class="step-n">PART 2 · WEIGHTS</span>
+    <h2>Weights decide what matters to this AI lab</h2>
+    <p>Each mark is multiplied by its weight, added up, and divided by the total weight. Change a weight and the same suppliers rank differently.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#c2410c" stroke-width="1.5"><path d="M8 2.5v11M3 5.5h10M3 5.5 1.5 9.5a1.8 1.8 0 0 0 3 0zM13 5.5l-1.5 4a1.8 1.8 0 0 0 3 0z"/></svg>Software code request · default weights</span>
+        <span class="badge src mono" style="margin-left:auto">codebase.yaml + lab_a.yaml</span></div>
+      <div class="math">
+        <div>
+          <div class="formula">score = Σ (mark × weight) ÷ Σ weight</div>
+          <table>
+            <thead><tr><th>Criterion</th><th style="text-align:right">Weight</th><th style="text-align:right">Settlr</th><th style="text-align:right">Northbridge</th></tr></thead>
+            <tbody>
+              <tr><td>Stack match</td><td class="num">0.30</td><td class="num">90 → 27.0</td><td class="num">80 → 24.0</td></tr>
+              <tr><td>History depth</td><td class="num">0.20</td><td class="num">75 → 15.0</td><td class="num">85 → 17.0</td></tr>
+              <tr><td>Domain fit</td><td class="num">0.20</td><td class="num">90 → 18.0</td><td class="num">80 → 16.0</td></tr>
+              <tr><td>Rights clarity</td><td class="num">0.15</td><td class="num">85 → 12.8</td><td class="num">80 → 12.0</td></tr>
+              <tr><td>Org size</td><td class="num">0.15</td><td class="num">60 → 9.0</td><td class="num">90 → 13.5</td></tr>
+            </tbody>
+            <tfoot><tr><td>Score</td><td class="num">1.00</td><td class="num">82</td><td class="num">83</td></tr></tfoot>
+          </table>
+        </div>
+        <div>
+          <div class="lbl">An AI lab that is strict about ownership</div>
+          <p style="margin:0 0 12px;font-size:14px;color:var(--ink-2)">Raise <b style="font-weight:500">Rights clarity</b> from 0.15 to <b style="font-weight:500">0.50</b>. Nothing else changes.</p>
+          <div class="swap">
+            <div class="card"><small>Default</small><b>Northbridge 83</b><small>Settlr 82</small></div>
+            <div class="card"><small>Rights at 0.50</small><b>Settlr 83</b><small>Northbridge 82</small></div>
+          </div>
+          <p style="margin:14px 0 0;font-size:13.5px;color:var(--mute)">Settlr moves ahead of Northbridge because its rights are cleaner. Different AI lab, different priorities, different shortlist, with no change to the code.</p>
+          <p style="margin:10px 0 0;font-size:13.5px;color:var(--mute)">In practice the team sets weights once per asset type, adds overrides per AI lab, and reviews every change. The sliders in the walkthrough just make that visible.</p>
+        </div>
+      </div>
+      <div class="win-foot">Try it yourself: <a href="walkthrough.html#step3">drag the weights in step 3 ›</a></div>
+    </div>
+  </section>
+
+  <section class="feat t-green" id="tags">
+    <span class="step-n">PART 3 · DECISIONS</span>
+    <h2>A score becomes a decision</h2>
+    <p>DataVendor already tells buyers whether each submitted listing matches, partly matches or falls outside the requested supply types. Prospector uses the same three words earlier, on suppliers, with safety rules so a high score never skips a person's judgment.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="1.5"><path d="M2.5 8.5 6 12l7.5-8"/></svg>Rules</span></div>
+      <div class="rules">
+        <div><span class="badge full">Full match</span><p>Score 75 or above, every must-have met, no open risk flags. Goes to drafting.</p></div>
+        <div><span class="badge partial">Partial match</span><p>Score 50–74, or a high score with a risk flag. A person looks first.</p></div>
+        <div><span class="badge outside">Outside</span><p>Below 50, or fails any must-have, whatever the score.</p></div>
+        <div><span class="badge flag">Risk flag</span><p>Acquired, client-owned code or data, unclear consent. Caps the match at partial until checked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat t-lav" id="who">
+    <span class="step-n">WHO DOES WHAT</span>
+    <h2>For code requests, nobody checks GitHub by hand</h2>
+    <p>The system does the research for every candidate. People only see the shortlist and the cases it isn't sure about.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#4f46e5" stroke-width="1.5"><circle cx="5" cy="5" r="2.2"/><circle cx="11" cy="5" r="2.2"/><path d="M1.5 13c.5-2 1.9-3 3.5-3s3 1 3.5 3M7.5 13c.5-2 1.9-3 3.5-3s3 1 3.5 3"/></svg>Stack match, start to finish</span>
+        <span class="badge src" style="margin-left:auto">Each mark uses the same split</span></div>
+      <div class="who">
+        <div>
+          <div class="who-h"><i class="lg-auto"></i>Automatic <span>· code and APIs, no person</span></div>
+          <ul>
+            <li>Pull repos and language breakdowns from GitHub's API</li>
+            <li>Skip forks, archived demos and copied-in third-party code</li>
+            <li>Cross-check job posts, stack tools and published packages</li>
+            <li>Calculate the mark and how confident it is</li>
+            <li>Once a sample is shared, checks read the real repo</li>
+            <li>Compare estimated marks with checked ones and track how often they agree</li>
+          </ul>
+          <div class="who-f">100+ candidates per request, in minutes</div>
+        </div>
+        <div>
+          <div class="who-h"><i class="lg-assist"></i>AI, with evidence <span>· one narrow job for this mark</span></div>
+          <ul>
+            <li>Link a company to the right GitHub account when the website doesn't make it obvious</li>
+            <li>It must show the evidence it used</li>
+            <li>Not confident? The signal stays "unknown" instead of guessing</li>
+          </ul>
+          <div class="who-f">Suggests, never decides</div>
+        </div>
+        <div>
+          <div class="who-h"><i class="lg-human"></i>A person <span>· only the exceptions</span></div>
+          <ul>
+            <li>Review partial matches and "unknown" signals before outreach (a minute or two each)</li>
+            <li>Approve and send the first message to every supplier</li>
+            <li>Make the final call on the data</li>
+            <li>Approve any change to weights or rules</li>
+          </ul>
+          <div class="who-f">Dozens a week, not hundreds</div>
+        </div>
+      </div>
+      <div class="vs">
+        <div><small>Without a system</small><p>A person searches, opens GitHub, guesses the stack and keeps notes in a spreadsheet, one candidate at a time.</p></div>
+        <div><small>With Prospector</small><p>The system researches every candidate. People see the shortlist and the uncertain cases. <a href="index.html">See the funnel ›</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="next">
+    <span>Next: every request on one board, plus demand signals.</span>
+    <a class="b b-dark" href="dashboard.html">Dashboard <span aria-hidden="true">›</span></a>
+  </div>
+
+  <span class="plus bl"></span><span class="plus br"></span>
+</div>
+
+<footer>
+  <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
+  <span>Process modeled on DataVendor's public docs; internal steps are my estimate. Suppliers, people and numbers are fictional.</span>
+</footer>
+<script src="site.js?v=20261208o"></script>
+</body>
+</html>

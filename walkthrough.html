@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough · Prospector</title>
+<meta name="description" content="Follow an AI lab data request through six steps: read the request, find supply, score suppliers, draft outreach, check the data and stay in touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261208o">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html">Prospector</a>
+    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html" aria-current="page">Walkthrough</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
+    <span class="sp"></span>
+    <span class="by">A concept for HUD by Deva Anandhan</span>
+    <a class="b b-dark" href="scoring.html">How scoring works <span aria-hidden="true">›</span></a>
+  </div>
+  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html" aria-current="page">Walkthrough</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html">Rollout</a></nav>
+</header>
+
+<div class="frame">
+  <span class="plus tl"></span><span class="plus tr"></span>
+
+  <section class="hero page">
+    <div class="kicker"><i>Walkthrough</i> Sample requests, fictional suppliers</div>
+    <h1>Follow one request from start to finish</h1>
+    <p class="sub">Pick a request in step 1. Every step below updates with it. The flow is modeled on DataVendor's public docs; the internal steps are my estimate.</p>
+  </section>
+
+  <section class="feat t-green" id="step1">
+    <span class="step-n">STEP 1 OF 6</span>
+    <h2>Read the request</h2>
+    <p>Each request becomes one standard spec, with the fields of DataVendor's request form: asset type, must-haves, nice-to-haves, budget and deadline. Gaps go back to the AI lab as questions while the request is still in review. Hover or tap a highlighted phrase to see which field it fills.</p>
+    <div class="win">
+      <div class="win-h">
+        <span class="ttl"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z"/><path d="M10 2.5v3h3M5.5 8.5h5M5.5 11h3.5"/></svg>Request</span>
+        <div class="seg" id="oppSeg" role="group" aria-label="Choose a request"></div>
+      </div>
+      <div class="rs">
+        <div><div class="lbl">From the AI lab</div><div class="req" id="req"></div></div>
+        <div><div class="lbl">Standard spec</div><div class="fields" id="fields"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat t-lav" id="step2">
+    <span class="step-n">STEP 2 OF 6</span>
+    <h2>Find supply</h2>
+    <p>The fastest supply is a relationship that already exists. Existing vendors are matched first and asked for referrals, which DataVendor already pays for. Then come new companies from open data and signals.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#4f46e5" stroke-width="1.5"><circle cx="6" cy="6" r="2.5"/><path d="M1.5 13.5c.6-2.3 2.3-3.5 4.5-3.5s3.9 1.2 4.5 3.5M11 4.5a2 2 0 1 1 0 4M12.5 10.5c1 .5 1.7 1.5 2 3"/></svg>Sources · <span class="oppName"></span></span>
+        <span class="badge src" style="margin-left:auto" id="srcCount"></span></div>
+      <div class="win-b" id="pools"></div>
+    </div>
+  </section>
+
+  <section class="feat t-peach" id="step3">
+    <span class="step-n">STEP 3 OF 6</span>
+    <h2>Score suppliers</h2>
+    <p>Each AI lab's criteria are settings, not code. Drag a weight and the shortlist re-ranks; click a row to see its marks. DataVendor already reviews each request and decides whether all vendors or only invited ones see it. This shortlist becomes that invite list.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#c2410c" stroke-width="1.5"><path d="M2 13.5h12M4 11V7M8 11V3.5M12 11V8.5"/></svg>Shortlist · <span class="oppName"></span></span>
+        <span class="badge src mono" style="margin-left:auto" id="cfgName"></span></div>
+      <div class="score-grid">
+        <div id="weights"></div>
+        <div><table><thead><tr><th>Supplier</th><th class="hide-xs">Signal</th><th style="text-align:right">Score</th><th>Match</th></tr></thead><tbody id="rank"></tbody></table></div>
+      </div>
+      <div class="win-foot">Where do these marks come from? <a href="scoring.html">See how scoring works ›</a></div>
+    </div>
+  </section>
+
+  <section class="feat t-pink" id="step4">
+    <span class="step-n">STEP 4 OF 6</span>
+    <h2>Draft outreach</h2>
+    <p>Asking a company to license its data is a trust conversation. Drafts are ready in seconds; a person approves and sends each one.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#dc2626" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>Outreach · <span class="oppName"></span></span>
+        <span class="badge" style="margin-left:auto" id="draftState"></span></div>
+      <div class="out">
+        <div>
+          <div class="msg"><div class="to" id="draftTo"></div><div contenteditable="true" spellcheck="false" id="draftBody" role="textbox" aria-multiline="true" aria-label="Draft message"></div></div>
+          <div class="acts"><button class="b b-dark" id="approve">Approve and send</button><button class="b b-light" id="nextDraft">Next draft</button></div>
+        </div>
+        <div><div class="lbl">Activity</div><ul class="tl" id="tl"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat t-sand" id="step5">
+    <span class="step-n">STEP 5 OF 6</span>
+    <h2>Check the data</h2>
+    <p>A supplier signs up on DataVendor, accepting its agreements once, and shares a sample. Automatic checks then run on self-hosted models, so vendor data stays inside HUD, and DataVendor's estimator gives the value range. By hand, I estimate this takes 2–3 weeks. A person still makes the call.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#a16207" stroke-width="1.5"><path d="M8 1.8 13.5 4v4c0 3-2.3 5.3-5.5 6.2C4.8 13.3 2.5 11 2.5 8V4z"/><path d="m5.5 8 1.8 1.8L10.8 6"/></svg>Evaluation · <span id="evWho"></span></span>
+        <span class="badge" style="margin-left:auto" id="evState"></span></div>
+      <div class="ev">
+        <div>
+          <ul class="cks" id="evList"></ul>
+          <div class="acts"><button class="b b-dark" id="evRun">Run checks</button><span id="evDecide" class="acts" style="margin:0" hidden><button class="b b-dark" id="evAccept">Accept for listing</button><button class="b b-light" id="evFix">Ask vendor for fixes</button></span></div>
+        </div>
+        <div class="ev-side">
+          <div class="lbl">Time to a decision</div>
+          <div class="tbar"><span>By hand (estimate)</span><i style="width:100%"></i><b class="mono">2–3 weeks</b></div>
+          <div class="tbar now"><span>With checks</span><i style="width:12%"></i><b class="mono">1–2 days</b></div>
+          <p>Checks run on self-hosted models. Results correct the marks from step 3, so scoring can improve with each deal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat t-sky" id="step6">
+    <span class="step-n">STEP 6 OF 6</span>
+    <h2>Stay in touch</h2>
+    <p>Prospector keeps one record per supplier across every request: what they have, what they licensed and on what terms, why an AI lab passed, and who owns the relationship. Two people never pitch the same founder, and the next request starts from a warm list.</p>
+    <div class="win">
+      <div class="win-h"><span class="ttl"><svg class="ico" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#2563eb" stroke-width="1.5"><rect x="2" y="2.5" width="3.5" height="11" rx="1"/><rect x="6.25" y="2.5" width="3.5" height="7" rx="1"/><rect x="10.5" y="2.5" width="3.5" height="9" rx="1"/></svg>Pipeline · <span class="oppName"></span></span></div>
+      <div class="rel">
+        <div class="rel-card">
+          <div class="lbl">Supplier record · <span id="relWho"></span></div>
+          <div class="rel-rows" id="relRows"></div>
+          <p class="rel-note">When a new request matches, this supplier is checked first in step 2.</p>
+        </div>
+        <div class="kan" id="kan"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="next">
+    <span>Next: where each mark comes from, and how weights change the ranking.</span>
+    <a class="b b-dark" href="scoring.html">Scoring <span aria-hidden="true">›</span></a>
+  </div>
+
+  <span class="plus bl"></span><span class="plus br"></span>
+</div>
+
+<footer>
+  <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
+  <span>Process modeled on DataVendor's public docs; internal steps are my estimate. Suppliers, people and numbers are fictional.</span>
+</footer>
+<script src="site.js?v=20261208o"></script>
+<script src="demo.js?v=20261208o"></script>
+</body>
+</html>

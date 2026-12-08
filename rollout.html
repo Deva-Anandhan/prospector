@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollout · Prospector</title>
+<meta name="description" content="What stays human, an 8-week rollout, and how we'd know Prospector works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261208o">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html">Prospector</a>
+    <nav class="nav-links"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html" aria-current="page">Rollout</a></nav>
+    <span class="sp"></span>
+    <span class="by">A concept for HUD by Deva Anandhan</span>
+    <a class="b b-dark" href="walkthrough.html">See it work <span aria-hidden="true">›</span></a>
+  </div>
+  <nav class="subnav"><a href="index.html">Overview</a><a href="walkthrough.html">Walkthrough</a><a href="scoring.html">Scoring</a><a href="dashboard.html">Dashboard</a><a href="rollout.html" aria-current="page">Rollout</a></nav>
+</header>
+
+<div class="frame">
+  <span class="plus tl"></span><span class="plus tr"></span>
+
+  <section class="hero page">
+    <div class="kicker"><i>Rollout</i> Small pieces, measured</div>
+    <h1>Useful in week 1, proven by week 8</h1>
+    <p class="sub">Start with a trial week on real requests. Each step after that is something the team uses the week it lands. Agents are added only where they clearly beat a simple rule.</p>
+  </section>
+
+  <section class="plain">
+    <h2>What stays human</h2>
+    <p>Automate the research and the busywork. Keep judgment and trust with the team.</p>
+    <div class="human">
+      <div><b>First contact with a supplier</b><p>Drafted automatically, approved and sent by a person.</p></div>
+      <div><b>Pricing and negotiation</b><p>Comparable listings shown as context; people decide.</p></div>
+      <div><b>Final quality and rights call</b><p>Secrets, personal data, license and exclusivity checks flag issues; the team signs off.</p></div>
+      <div><b>Changes to criteria</b><p>Scoring settings are reviewed, so nothing drifts silently.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>My trial week</h2>
+    <p>What I'd try to prove in five days, on real requests. The trial proves it on paper; weeks 2–8 build it into the team's tools.</p>
+    <div class="g4 g5">
+      <div><span class="n">DAY 1</span><h3>Follow one request</h3><p>Sit with Customer Ops and SDRs. Trace one live request end to end and note every manual step.</p></div>
+      <div><span class="n">DAY 2</span><h3>Spec template</h3><p>Turn the current open requests into the standard spec. Gaps become questions for the AI lab.</p></div>
+      <div><span class="n">DAY 3</span><h3>Scoring settings</h3><p>Weights and must-haves for one asset type, agreed with the team.</p></div>
+      <div><span class="n">DAY 4</span><h3>Test on past decisions</h3><p>Score past submissions and compare the matches with what the team actually decided.</p></div>
+      <div><span class="n">DAY 5</span><h3>Demo and next step</h3><p>Show the agreement rate, what worked, what didn't, and the next thing worth building.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>The 8-week plan</h2>
+    <div class="g4">
+      <div><span class="n">WEEK 1</span><h3>Trial week</h3><p>The five days above, plus one fix for the most repeated manual step.</p></div>
+      <div><span class="n">WEEKS 2–3</span><h3>Spec + vendors</h3><p>Standard request spec. Match new requests to existing vendors, with one record per supplier.</p></div>
+      <div><span class="n">WEEKS 4–6</span><h3>Source + score</h3><p>Open-data sourcing and referrals, per-asset scoring, drafts with approval, demand signals.</p></div>
+      <div><span class="n">WEEKS 7–8</span><h3>Pilot data checks</h3><p>First automatic checks on shared samples, on self-hosted models. Last because they need real samples and that setup. Weekly pipeline view.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>How we'd know it works</h2>
+    <div class="g4 g5">
+      <div><span class="n">SPEED</span><h3>Request → shortlist</h3><p>Time from an AI lab request to a list the team trusts.</p></div>
+      <div><span class="n">SPEED</span><h3>Sample → decision</h3><p>Days from a shared sample to accept or fix. Estimated today: 2–3 weeks. Target: 1–2 days.</p></div>
+      <div><span class="n">COVERAGE</span><h3>Requests filled</h3><p>Share of requests filled, including requests that arrive in batches.</p></div>
+      <div><span class="n">OUTPUT</span><h3>Listings per person</h3><p>Complete listings that match buyer needs, per person per month. Should rise as volume grows.</p></div>
+      <div><span class="n">ACCURACY</span><h3>Match agreement</h3><p>How often Prospector's match agrees with the team's own call.</p></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>Guardrails</h2>
+    <div class="g4 g3">
+      <div><span class="n">DATA</span><h3>Only legal sources</h3><p>Official APIs and open datasets. No scraping of sites whose terms forbid it.</p></div>
+      <div><span class="n">PRIVACY</span><h3>Vendor data stays inside HUD</h3><p>Any check on vendor data runs on self-hosted models.</p></div>
+      <div><span class="n">QUALITY</span><h3>Every automation has a scorecard</h3><p>Checked weekly against what actually happened, not what it reports.</p></div>
+    </div>
+  </section>
+
+  <div class="next">
+    <span>Back to the start, or see the same pattern in my current work.</span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="b b-light" href="index.html">Overview</a><a class="b b-dark" href="https://devaa-commits.github.io/devaflix/" target="_blank" rel="noopener">Portfolio <span aria-hidden="true">↗</span></a></span>
+  </div>
+
+  <span class="plus bl"></span><span class="plus br"></span>
+</div>
+
+<footer>
+  <span>A personal concept by Deva Anandhan. Not affiliated with or endorsed by HUD.</span>
+  <span>Process modeled on DataVendor's public docs; internal steps are my estimate. Suppliers, people and numbers are fictional.</span>
+</footer>
+<script src="site.js?v=20261208o"></script>
+</body>
+</html>
